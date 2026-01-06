@@ -1,10 +1,11 @@
 <section class="men-section">
     <h2>Men Categories</h2>
 
-    <div class="men-card-grid">
+    <p *ngIf="loading">Loading categories...</p>
+
+    <div class="men-card-grid" *ngIf="!loading && menCategories.length">
         <div class="men-card" *ngFor="let item of menCategories">
             <img *ngIf="item.images?.length" [src]="item.images[0].imageUrl" alt="{{ item.categoryName }}" />
-
             <div class="men-card-body">
                 <h4>{{ item.categoryName }}</h4>
                 <button>View</button>

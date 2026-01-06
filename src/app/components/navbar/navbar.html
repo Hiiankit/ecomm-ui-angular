@@ -1,5 +1,10 @@
 <nav class="navbar">
-    <ul class="nav-list">
+    <div class="hamburger" (click)="toggleMobileMenu()">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+    <ul class="nav-list" [class.active]="isMobileMenuOpen">
         <li class="nav-item" *ngFor="let category of mainCategories"
             (mouseenter)="category.urlKey === 'men' && (showMenDropdown = true)"
             (mouseleave)="category.urlKey === 'men' && (showMenDropdown = false)">

@@ -1,5 +1,4 @@
-
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CategoryService } from '../../services/category';
 
@@ -15,22 +14,26 @@ export class NavbarComponent implements OnInit {
   mainCategories: any[] = [];
   menCategories: any[] = [];
   showMenDropdown = false;
+  isMobileMenuOpen = false;
 
-  constructor(private categoryService: CategoryService) { }
-
-  ngOnInit(): void {
-    this.categoryService.getMainCategories().subscribe(res => {
-      this.mainCategories = Array.isArray(res?.data) ? res.data : [];
-    });
-
-    this.categoryService.getMenCategories().subscribe(res => {
-      console.log('Men Categories:', res);
-
-      // ✅ CORRECT MAPPING
-      this.menCategories = res?.data?.childCategory || [];
-
-      console.log('FINAL MEN CATEGORIES:', this.menCategories);
-    });
+  toggleMobileMenu() {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
 
+  constructor(private categoryService: CategoryService, private cdr: ChangeDetectorRef) { }
+
+  ngOnInit(): void {
+
+    this.categoryService.getMainCategories().subscribe((res: any) => {
+      this.mainCategories = res?.data || [];
+      this.cdr.detectChanges();
+    });
+
+    this.categoryService.loadMenCategories();
+
+    this.categoryService.menCategories$.subscribe((data: any[]) => {
+      this.menCategories = data;
+      this.cdr.detectChanges();
+    });
+  }
 }

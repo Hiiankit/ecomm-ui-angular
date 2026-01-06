@@ -7,10 +7,7 @@ import { HomeComponent } from './pages/home/home';
   selector: 'app-root',
   standalone: true,
   imports: [NavbarComponent, HomeComponent],
-  template: `
-  <app-navbar></app-navbar>
-  <app-home></app-home>
-`
+  templateUrl: './app.html'
 
 })
 export class App { }
