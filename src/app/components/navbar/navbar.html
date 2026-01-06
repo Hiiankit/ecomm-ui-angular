@@ -1,0 +1,17 @@
+<nav class="navbar">
+    <ul class="nav-list">
+        <li class="nav-item" *ngFor="let category of mainCategories"
+            (mouseenter)="category.urlKey === 'men' && (showMenDropdown = true)"
+            (mouseleave)="category.urlKey === 'men' && (showMenDropdown = false)">
+            {{ category.categoryName }}
+
+            <div class="dropdown" *ngIf="category.urlKey === 'men' && showMenDropdown">
+                <ul class="dropdown-list">
+                    <li class="dropdown-item" *ngFor="let item of menCategories">
+                        {{ item.categoryName }}
+                    </li>
+                </ul>
+            </div>
+        </li>
+    </ul>
+</nav>

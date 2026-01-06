@@ -1,0 +1,50 @@
+.men-section {
+    padding: 24px;
+}
+
+.men-section h2 {
+    margin-bottom: 16px;
+}
+
+.men-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.men-card {
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.men-card:hover {
+    transform: translateY(-4px);
+}
+
+.men-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.men-card-body {
+    padding: 12px;
+    text-align: center;
+}
+
+.men-card-body h4 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.men-card-body button {
+    padding: 6px 14px;
+    border: none;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+}
